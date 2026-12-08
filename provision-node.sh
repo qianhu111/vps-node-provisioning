@@ -92,10 +92,7 @@ confirm() {
 }
 
 usage() {
-  if [ -f "$0" ] && [ -r "$0" ]; then
-    sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'
-  else
-    cat <<'U'
+  cat <<'U'
 provision-node.sh —— 新 VPS 节点栈一键部署（交互 / 参数双模式）
 
   交互：  bash provision-node.sh
@@ -116,7 +113,6 @@ provision-node.sh —— 新 VPS 节点栈一键部署（交互 / 参数双模�
 
   完整说明：https://github.com/qianhu111/vps-node-provisioning
 U
-  fi
   exit 0
 }
 has_skip() { case ",$SKIP," in *",$1,"*) return 0;; *) return 1;; esac; }
