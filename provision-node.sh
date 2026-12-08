@@ -91,7 +91,34 @@ confirm() {
   case "$ans" in y|Y|yes|YES) return 0;; *) return 1;; esac
 }
 
-usage() { sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }
+usage() {
+  if [ -f "$0" ] && [ -r "$0" ]; then
+    sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'
+  else
+    cat <<'U'
+provision-node.sh —— 新 VPS 节点栈一键部署（交互 / 参数双模式）
+
+  交互：  bash provision-node.sh
+  演练：  bash provision-node.sh -i --dry-run
+  参数：  bash provision-node.sh --panel <URL> --name <名字> \
+                                 --host <域名> --tunnel named --yes
+
+  --panel URL      komari 面板地址
+  --token-file P   token 文件（默认 /root/komari.token）
+  --name NAME      节点/隧道名
+  --host HOST      隧道域名（--tunnel named 时必需）
+  --tunnel MODE    named | quick | none
+  --ports A,B,C,D,E reality,ws-tls,hy2,nginx,socks
+  --socks-pass P   SOCKS5 密码
+  --skip LIST      跳过 deps,komari,singbox,nginx,tunnel,services,verify
+  --dry-run        只打印不执行
+  -y / --yes       跳过确认
+
+  完整说明：https://github.com/qianhu111/vps-node-provisioning
+U
+  fi
+  exit 0
+}
 has_skip() { case ",$SKIP," in *",$1,"*) return 0;; *) return 1;; esac; }
 
 # ---------- 参数解析 ----------

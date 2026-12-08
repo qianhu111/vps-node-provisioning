@@ -4,17 +4,35 @@
 
 ## 用法
 
+一条命令跑起来（先演练看清它要做什么）：
+
 ```bash
-# 交互模式：一路问下来
-bash provision-node.sh
-
-# 先演练，不改任何东西
-bash provision-node.sh -i --dry-run
-
-# 参数模式（适合自动化）
-bash provision-node.sh --panel https://panel.example.com --name jp \
-     --host jp.example.com --tunnel named --yes
+bash <(curl -fsSL https://raw.githubusercontent.com/qianhu111/vps-node-provisioning/main/provision-node.sh) -i --dry-run
 ```
+
+确认没问题后去掉 `--dry-run` 正式执行：
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/qianhu111/vps-node-provisioning/main/provision-node.sh)
+```
+
+不想用管道执行的，可以先落盘再跑（`--help` 更好用）：
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/qianhu111/vps-node-provisioning/main/provision-node.sh
+chmod +x provision-node.sh
+./provision-node.sh -i --dry-run
+```
+
+参数模式（适合自动化，不进入问答）：
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/qianhu111/vps-node-provisioning/main/provision-node.sh) \
+  --panel https://panel.example.com --name jp \
+  --host jp.example.com --tunnel named --yes
+```
+
+> `bash <(curl …)` 里 `$0` 是 `/dev/fd/NN` 而非真实文件——脚本已做兼容，`--help` 和交互模式都正常。
 
 ## 它会做什么
 
